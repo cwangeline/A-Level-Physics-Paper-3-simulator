@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A-Level Physics Lab Bench (9702 Paper 3)</title>
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --card: #fffdf9;
+      --ink: #3d4451;
+      --mut: #7a8190;
+      --line: #e7dfd2;
+      --sky: #cfe6f5;
+      --blush: #f6d9de;
+      --lav: #e3dcf3;
+      --mint: #DCE8DF;
+      --acc: #6f8fba;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #22252b;
+        --card: #2c3037;
+        --ink: #e8e6e1;
+        --mut: #a3a8b3;
+        --line: #3b4049;
+        --sky: #33475a;
+        --blush: #5a3d45;
+        --lav: #413a5c;
+        --mint: #34453b;
+        --acc: #8fb0d9
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #22252b;
+      --card: #2c3037;
+      --ink: #e8e6e1;
+      --mut: #a3a8b3;
+      --line: #3b4049;
+      --sky: #33475a;
+      --blush: #5a3d45;
+      --lav: #413a5c;
+      --mint: #34453b;
+      --acc: #8fb0d9
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    }
+
+    header {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 12px 0
+    }
+
+    h1 {
+      font-size: 17px;
+      margin: 0 0 8px;
+      font-weight: 650
+    }
+
+    h1 small {
+      color: var(--mut);
+      font-weight: 400;
+      margin-left: 6px
+    }
+
+    #bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center
+    }
+
+    .sep {
+      width: 1px;
+      height: 22px;
+      background: var(--line);
+      margin: 0 4px
+    }
+
+    button {
+      font: inherit;
+      color: var(--ink);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 6px 11px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .06)
+    }
+
+    button:hover {
+      filter: brightness(.97)
+    }
+
+    .seg.on {
+      background: var(--sky);
+      border-color: var(--acc);
+      font-weight: 600
+    }
+
+    .tog.on {
+      background: var(--lav);
+      border-color: #9a8cc7;
+      font-weight: 600
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 14px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px
+    }
+
+    @media(max-width:900px) {
+      main {
+        grid-template-columns: 1fr
+      }
+    }
+
+    canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 6px 22px rgba(70, 80, 70, .18);
+      touch-action: none;
+      cursor: grab;
+      background: #FAF6F0
+    }
+
+    aside {
+      display: flex;
+      flex-direction: column;
+      gap: 10px
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 11px 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .05)
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--mut)
+    }
+
+    .card[hidden] {
+      display: none
+    }
+
+    .row {
+      display: block;
+      margin-bottom: 9px
+    }
+
+    .row .top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px
+    }
+
+    .row b,
+    .kv b,
+    #swd {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--acc)
+    }
+
+    .btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap
+    }
+
+    .btns button {
+      flex: 1
+    }
+
+    .kv {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13px
+    }
+
+    .kv:last-child {
+      border: 0
+    }
+
+    #swd {
+      background: #e3efe6;
+      color: #2f4a3a;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 30px;
+      padding: 8px;
+      letter-spacing: .04em;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .12)
+    }
+
+    #laps {
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 12px;
+      color: var(--mut);
+      min-height: 18px;
+      margin: 6px 0
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--mut);
+      margin: 6px 0 0
+    }
+
+    #fine button,
+    #objs button {
+      padding: 5px 2px;
+      font-size: 12px
+    }
+
+    label.chk {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 13px;
+      margin-top: 8px
+    }
+
+    /* Paper 3 notebook */
+    #notebook {
+      max-width: 1256px;
+      margin: 0 auto 18px;
+      padding: 0 12px
+    }
+
+    #notebook details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .05);
+      overflow: hidden
+    }
+
+    #notebook summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 13px 15px;
+      font-weight: 650;
+      background: linear-gradient(90deg, var(--sky), var(--lav));
+    }
+
+    #notebook summary::-webkit-details-marker {
+      display: none
+    }
+
+    #notebook .nbbody {
+      padding: 14px;
+      display: grid;
+      gap: 13px
+    }
+
+    .nbtools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center
+    }
+
+    .nbtools button {
+      font-size: 12px
+    }
+
+    .nbtablewrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      max-width: 100%
+    }
+
+    #nbtable {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 520px;
+      font-size: 12px
+    }
+
+    #nbtable th,
+    #nbtable td {
+      border: 1px solid var(--line);
+      padding: 5px;
+      text-align: center
+    }
+
+    #nbtable th {
+      background: var(--sky);
+      font-weight: 600
+    }
+
+    #nbtable input {
+      width: 100%;
+      min-width: 65px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit
+    }
+
+    #nbtable th input {
+      min-width: 55px;
+      text-align: center;
+      font-weight: 650
+    }
+
+    #nbtable td.bad input {
+      border: 2px solid #d36e82;
+      background: rgba(220, 110, 130, .10)
+    }
+
+    #nbtable td.warn input {
+      border: 2px solid #d4a34c;
+      background: rgba(212, 163, 76, .10)
+    }
+
+    .nbgrid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, .8fr);
+      gap: 12px
+    }
+
+    @media(max-width:760px) {
+      .nbgrid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .nbpanel {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px;
+      min-width: 0
+    }
+
+    .nbpanel h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--mut)
+    }
+
+    #nbplot {
+      width: 100%;
+      height: 280px;
+      display: block;
+      background: var(--bg);
+      border-radius: 8px
+    }
+
+    #nbissues {
+      margin: 7px 0 0;
+      padding-left: 20px;
+      font-size: 12px;
+      max-height: 190px;
+      overflow: auto
+    }
+
+    #nbissues li {
+      margin: 4px 0
+    }
+
+    .nbscore {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 8px
+    }
+
+    .nbscore strong {
+      font-size: 23px;
+      font-family: ui-monospace, monospace
+    }
+
+    .nbstat {
+      font-size: 12px;
+      color: var(--mut)
+    }
+
+    .nbfield {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 12px
+    }
+
+    .nbfield input,
+    .nbfield select,
+    #nbcsv {
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 6px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit
+    }
+
+    #nbcsv {
+      width: 100%;
+      min-height: 75px;
+      font-family: ui-monospace, monospace;
+      font-size: 12px
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Paper 3 Lab Bench<small>9702 practical skills sandbox</small></h1>
+    <div id="bar"></div>
+  </header>
+  <main>
+    <canvas id="c"></canvas>
+    <aside>
+      <div class="card">
+        <h3>Apparatus controls</h3>
+        <div id="ctl"></div>
+        <div class="btns"><button id="bHold"></button><button id="bReset">Reset</button><button id="bPause"></button>
+        </div>
+        <p class="hint" id="hint">While held, drag the bob, trolley or spring masses to set the start position, then
+          press Release. Hold re-freezes them; Reset restores the start. Sliders rebuild the setup.</p>
+      </div>
+      <div class="card" id="cInst" hidden>
+        <h3>Measuring instrument</h3>
+        <div class="btns" id="objs"></div>
+        <div class="btns" id="fine" style="margin-top:8px"></div>
+        <label class="chk"><input type="checkbox" id="zeroE"> Instrument has zero error</label>
+        <label class="chk"><input type="checkbox" id="rev"> Reveal reading (check answer)</label>
+        <p class="hint">Drag the slider or thimble, use the mouse wheel (Shift = ×10) or the fine buttons. Use None to
+          find the zero error. Reset gives a new object.</p>
+      </div>
+      <div class="card" id="cRuler">
+        <h3>Ruler</h3>
+        <div class="btns"><button id="r30">30 cm (mm)</button><button id="r100">Metre rule</button></div>
+        <label class="row" style="margin-top:8px">
+          <div class="top">Rotate<b id="rv">0°</b></div><input type="range" id="rot" min="0" max="359" step="1"
+            value="0">
+        </label>
+        <p class="hint">Drag to move. Drag the pink end handle to rotate.</p>
+      </div>
+      <div class="card" id="cSw">
+        <h3>Stopwatch</h3>
+        <div id="swd">00:00.00</div>
+        <div id="laps"></div>
+        <div class="btns"><button id="swGo">Start</button><button id="swLap">Reset</button></div>
+        <label class="chk"><input type="checkbox" id="auto" checked> Auto-start timer on release</label>
+        <label class="chk"><input type="checkbox" id="jit"> Human reaction-time jitter</label>
+      </div>
+      <div class="card" id="cInsp">
+        <h3>Inspector (live)</h3>
+        <div id="insp"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="notebook">
+    <details>
+      <summary>📓 Paper 3 Lab Notebook, Checker &amp; Graph <span
+          style="float:right;font-weight:400;font-size:12px">Open / collapse</span></summary>
+      <div class="nbbody">
+        <div class="nbtools">
+          <button id="nbAddRow">＋ Add row</button><button id="nbAddCol">＋ Add column</button><button id="nbDelRow">−
+            Remove last row</button><button id="nbDelCol">− Remove last column</button><button
+            id="nbImportReadings">Import current apparatus readings</button><button id="nbSample">Load example
+            data</button><button id="nbClear">Clear data</button>
+        </div>
+        <div class="nbtablewrap">
+          <table id="nbtable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="nbfield">
+          <label>Column precision setting:</label><select id="nbPrecisionCol"></select><label>Expected decimal
+            places:</label><select id="nbPrecision"></select><span class="nbstat">Use “Auto” to check consistency
+            against the most common decimal-place count in that column.</span>
+        </div>
+        <div class="nbgrid">
+          <section class="nbpanel">
+            <h4>Data checker &amp; mark summary</h4>
+            <div class="nbscore"><strong id="nbmark">0/0</strong><span id="nbstatus" class="nbstat">Add readings to
+                begin checking.</span></div>
+            <div id="nbchecks" class="nbstat"></div>
+            <ul id="nbissues"></ul>
+          </section>
+          <section class="nbpanel">
+            <h4>Live scatter graph &amp; line of best fit</h4>
+            <div class="nbfield"><label for="nbX">x-axis</label><select id="nbX"></select><label
+                for="nbY">y-axis</label><select id="nbY"></select></div>
+            <canvas id="nbplot" width="720" height="360"></canvas>
+            <div id="nbfit" class="nbstat">Enter at least two valid coordinate pairs.</div>
+          </section>
+        </div>
+        <section class="nbpanel">
+          <h4>Paste / import CSV</h4>
+          <p class="hint">First row should contain headers, optionally with units, e.g. <code>x / cm,V / V</code>.
+            Subsequent rows contain readings.</p><textarea id="nbcsv"
+            placeholder="x / cm,V / V&#10;10.0,0.42&#10;20.0,0.81"></textarea>
+          <div class="nbtools" style="margin-top:7px"><button id="nbLoadCSV">Import pasted CSV</button><button
+              id="nbCopyCSV">Copy table as CSV</button></div>
+        </section>
+        <p class="hint">Checker rules are advisory, not an official CAIE mark scheme. It checks unit labels, blanks,
+          numeric values, decimal-place consistency and any selected expected precision. Graph uses ordinary
+          least-squares linear regression with an intercept.</p>
+      </div>
+    </details>
+  </section>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <script>
+    "use strict";
+    if (!window.Matter) { document.body.innerHTML = '<p style="padding:24px">Matter.js could not load. Check your connection and reload.</p>'; throw 0 }
+    /* ================= CORE ================= */
+    const { Engine, Bodies, Body, Composite, Constraint, Query, Events } = Matter;
+    const W = 900, H = 520, PX = 400, BENCH = 470, G = 9.81, DT = 1000 / 120;   // PX = pixels per metre (4 px per cm)
+    const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e };
+    const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI, gauss = (m, s) => m + s * Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(6.2832 * Math.random());
+    const cv = $('#c'), ctx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    const engine = Engine.create({ positionIterations: 10, constraintIterations: 6 });
+    engine.gravity.y = 1; engine.gravity.scale = G * PX / 1e6;   // real g in px/ms^2 so 1 s of sim = 1 s of real time
+    const world = engine.world;
+    let simT = 0, paused = false, held = true, cur = null, dragC = null, hd = false;
+    const NOCOL = { mask: 0 };
+    const setHold = (b, f) => { Body.setStatic(b, f); if (!f) { Body.setVelocity(b, { x: 0, y: 0 }); Body.setAngularVelocity(b, 0) } };
+    Events.on(engine, 'beforeUpdate', () => cur && cur.pre && cur.pre());
+
+    /* ---- drawing helpers ---- */
+    const rr = (x, y, w, h, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) };
+    const metalH = (x, w) => { const g = ctx.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#aab5c1'); g.addColorStop(.35, '#f6f8fa'); g.addColorStop(.7, '#c3ccd6'); g.addColorStop(1, '#8f9aa8'); return g };
+    function stand(rx, top, armY, armTo) {
+      ctx.fillStyle = 'rgba(60,70,60,.16)'; ctx.beginPath(); ctx.ellipse(rx, BENCH + 3, 86, 5, 0, 0, 7); ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = '#7b8794';
+      ctx.fillStyle = metalH(rx - 70, 140); rr(rx - 70, BENCH - 11, 140, 11, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = metalH(rx - 4, 8); ctx.fillRect(rx - 4, top, 8, BENCH - 11 - top); ctx.strokeRect(rx - 4, top, 8, BENCH - 11 - top);
+      ctx.fillStyle = '#c9d2dc'; ctx.fillRect(rx, armY - 3.5, armTo - rx, 7); ctx.strokeRect(rx, armY - 3.5, armTo - rx, 7);
+      ctx.fillStyle = '#f2c9d3'; rr(rx - 11, armY - 11, 22, 22, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#8f9aa8'; ctx.beginPath(); ctx.arc(rx, armY, 3, 0, 7); ctx.fill();
+      ctx.fillStyle = '#f2c9d3'; rr(armTo - 6, armY - 9, 12, 18, 3); ctx.fill(); ctx.stroke();
+    }
+    function bench() {
+      ctx.fillStyle = '#FAF6F0'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(120,130,120,.07)'; ctx.lineWidth = 1; ctx.beginPath();
+      for (let x = 0; x < W; x += 40) { ctx.moveTo(x, 0); ctx.lineTo(x, BENCH) } for (let y = 0; y < BENCH; y += 40) { ctx.moveTo(0, y); ctx.lineTo(W, y) } ctx.stroke();
+      const g = ctx.createLinearGradient(0, BENCH, 0, H); g.addColorStop(0, '#e6f0e8'); g.addColorStop(1, '#cfdcd2');
+      ctx.fillStyle = g; ctx.fillRect(0, BENCH, W, H - BENCH);
+      ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(0, BENCH, W, 2); ctx.fillStyle = 'rgba(80,95,85,.15)'; ctx.fillRect(0, BENCH + 2, W, 4);
+    }
+
+    /* ================= APPARATUS MODULES =================
+       Add a new module by adding an entry to M with:
+       name, p (params), ctl (slider specs), build(), pre()?, draw(), read(), main (body that Hold/drag acts on). */
+    const M = {};
+
+    /* ---- 1. Retort stand + pendulum ---- */
+    M.pendulum = {
+      name: 'Pendulum', p: { len: 50, ang: 10 },
+      ctl: [{ k: 'len', l: 'String length (to bob centre)', u: 'cm', min: 20, max: 90, step: 1 }, { k: 'ang', l: 'Release angle', u: '°', min: 0, max: 30, step: 1 }],
+      build() {
+        const L = this.p.len * 4, a = rad(this.p.ang);
+        this.main = Bodies.circle(450 + L * Math.sin(a), 80 + L * Math.cos(a), 14, { collisionFilter: NOCOL, frictionAir: .0003 }); Body.setMass(this.main, .05);
+        Composite.add(world, [this.main, Constraint.create({ pointA: { x: 450, y: 80 }, bodyB: this.main, length: L, stiffness: 1 })])
+      },
+      dragHeld(p) { const L = this.p.len * 4, t = Math.max(-1.4, Math.min(1.4, Math.atan2(p.x - 450, Math.max(p.y - 80, 5)))); Body.setPosition(this.main, { x: 450 + L * Math.sin(t), y: 80 + L * Math.cos(t) }) },
+      draw() {
+        stand(250, 50, 80, 450); const b = this.main.position;
+        ctx.setLineDash([4, 5]); ctx.strokeStyle = 'rgba(100,110,130,.35)'; ctx.beginPath(); ctx.moveTo(450, 80); ctx.lineTo(450, BENCH - 14); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = 'rgba(60,70,60,' + (.12) + ')'; ctx.beginPath(); ctx.ellipse(b.x, BENCH + 4, 16, 3, 0, 0, 7); ctx.fill();
+        ctx.strokeStyle = '#59616f'; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(450, 80); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const g = ctx.createRadialGradient(b.x - 5, b.y - 5, 2, b.x, b.y, 17); g.addColorStop(0, '#fff'); g.addColorStop(.5, '#b8c7e8'); g.addColorStop(1, '#6d84b5');
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, 14, 0, 7); ctx.fill(); ctx.restore();
+        ctx.strokeStyle = '#5a6f9c'; ctx.lineWidth = 1; ctx.stroke()
+      },
+      read() {
+        const b = this.main, dx = b.position.x - 450, dy = b.position.y - 80;
+        return [['Angle from vertical', deg(Math.atan2(dx, dy)).toFixed(1) + '°'], ['Length to bob centre', (Math.hypot(dx, dy) / 4).toFixed(1) + ' cm'], ['Horizontal displacement', (dx / 4).toFixed(1) + ' cm'], ['Speed', (b.speed / DT * 1000 / PX).toFixed(2) + ' m/s']]
+      }
+    };
+
+    /* ---- 2. Inclined ramp + trolley ---- */
+    M.ramp = {
+      name: 'Ramp & trolley', p: { ang: 20, m: 1 },
+      ctl: [{ k: 'ang', l: 'Ramp angle', u: '°', min: 5, max: 45, step: 1 }, { k: 'm', l: 'Trolley + load mass', u: 'kg', min: .5, max: 2, step: .5 }],
+      geo() { const a = rad(this.p.ang), d = { x: Math.cos(a), y: Math.sin(a) }; return { a, d, n: { x: d.y, y: -d.x }, lo: { x: 780, y: BENCH - 4 }, L: 620 } },
+      build() {
+        const { a, d, n, lo, L } = this.geo();
+        const plank = Bodies.rectangle(lo.x - d.x * L / 2, lo.y - d.y * L / 2, L, 16, { isStatic: true, angle: a, friction: 0, frictionStatic: 0 });
+        const stop = Bodies.rectangle(lo.x - d.x * 8 + n.x * 22, lo.y - d.y * 8 + n.y * 22, 12, 28, { isStatic: true, angle: a });
+        const s = L - 90; this.s0 = { x: lo.x - d.x * s + n.x * 19.6, y: lo.y - d.y * s + n.y * 19.6 };
+        // frictionless contact + locked rotation (wheels keep the cart aligned) + rounded corners = no snagging on the plank
+        this.main = Bodies.rectangle(this.s0.x, this.s0.y, 56, 22, { angle: a, inertia: Infinity, chamfer: { radius: 5 }, friction: 0, frictionStatic: 0, frictionAir: .00002, restitution: 0, slop: .02 });
+        Body.setMass(this.main, this.p.m); Composite.add(world, [plank, stop, this.main])
+      },
+      pre() {
+        const b = this.main; if (b.isStatic) return; const { a, d } = this.geo(), vs = b.velocity.x * d.x + b.velocity.y * d.y;
+        if (Math.abs(vs) > 1e-4) { const F = Math.sign(vs) * .01 * this.p.m * G * Math.cos(a) * PX / 1e6; Body.applyForce(b, b.position, { x: -d.x * F, y: -d.y * F }) }
+      },   // tiny rolling resistance (mu = 0.01)
+      dragHeld(p) {
+        const { d, n, lo, L } = this.geo(), s = Math.max(50, Math.min(L - 40, (lo.x - p.x) * d.x + (lo.y - p.y) * d.y));
+        const q = { x: lo.x - d.x * s + n.x * 19.6, y: lo.y - d.y * s + n.y * 19.6 }; Body.setPosition(this.main, q); this.s0 = q
+      },
+      trav() { const { d } = this.geo(), b = this.main.position; return (b.x - this.s0.x) * d.x + (b.y - this.s0.y) * d.y },
+      draw() {
+        const { a, d, lo, L } = this.geo(), le = { x: lo.x - d.x * L, y: lo.y - d.y * L };
+        ctx.fillStyle = '#d9e0ea'; ctx.strokeStyle = '#8c97a6'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(le.x, BENCH); ctx.lineTo(lo.x, BENCH); ctx.lineTo(le.x, le.y + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.save(); ctx.translate(lo.x - d.x * L / 2, lo.y - d.y * L / 2); ctx.rotate(a);
+        const g = ctx.createLinearGradient(0, -8, 0, 8); g.addColorStop(0, '#f1dcae'); g.addColorStop(1, '#d9b97c'); ctx.fillStyle = g; rr(-L / 2, -8, L, 16, 3); ctx.fill(); ctx.strokeStyle = '#a98a55'; ctx.stroke();
+        ctx.strokeStyle = '#7a6238'; ctx.fillStyle = '#6b5530'; ctx.font = '8px monospace'; ctx.textAlign = 'center'; ctx.beginPath();
+        for (let i = 0; i * 4 <= L - 4; i++) { const x = L / 2 - i * 4, t = i % 10 == 0 ? 9 : i % 5 == 0 ? 6 : 3; ctx.moveTo(x, 8); ctx.lineTo(x, 8 - t) } ctx.stroke();
+        for (let i = 10; i * 4 <= L - 20; i += 10)ctx.fillText(i, L / 2 - i * 4, 19); ctx.restore();
+        ctx.fillStyle = 'rgba(180,160,230,.35)'; ctx.beginPath(); ctx.moveTo(lo.x, lo.y); ctx.arc(lo.x, lo.y, 60, Math.PI, Math.PI + a); ctx.fill();
+        const b = this.main, w = this.trav() / 6;
+        ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle); ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+        for (let i = 0; i < Math.round((this.p.m - .5) / .5); i++) { ctx.fillStyle = i % 2 ? '#cbbbe8' : '#b9a8dd'; rr(-20, -19 - i * 8, 40, 8, 2); ctx.fill(); ctx.strokeStyle = '#8b78bd'; ctx.stroke() }
+        ctx.fillStyle = '#f4c4cf'; rr(-28, -11, 56, 16, 4); ctx.fill(); ctx.strokeStyle = '#c98c9b'; ctx.stroke(); ctx.shadowColor = 'transparent';
+        [-18, 18].forEach(x => { ctx.save(); ctx.translate(x, 5); ctx.rotate(w); ctx.fillStyle = '#e8edf2'; ctx.strokeStyle = '#6c7787'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(6, 0); ctx.moveTo(0, -6); ctx.lineTo(0, 6); ctx.stroke(); ctx.restore() });
+        ctx.restore()
+      },
+      read() { return [['Ramp angle', this.p.ang + '°'], ['Mass (trolley + load)', this.p.m.toFixed(1) + ' kg'], ['Distance moved along ramp', (this.trav() / 4).toFixed(1) + ' cm'], ['Speed', (this.main.speed / DT * 1000 / PX).toFixed(2) + ' m/s']] }
+    };
+
+
+    /* ---- DC electricity bench: series circuit + movable potential contact ---- */
+    M.electricity = {
+      name: 'DC Electricity', inst: true, hideInst: true,
+      p: { cell: 1.5, rheo: 10, pos: 50, closed: true },
+      ctl: [
+        { k: 'cell', l: 'DC cell emf', u: 'V', min: 1.5, max: 3, step: 1.5 },
+        { k: 'rheo', l: 'Rheostat resistance', u: 'Ω', min: 1, max: 50, step: 1 },
+        { k: 'pos', l: 'Jockey position from left', u: 'cm', min: 0, max: 100, step: 1 }
+      ],
+      wireR: 5.0, // 100 cm constantan wire; modelled as 5.00 Ω at room temperature
+      build() { this.dragJockey = false },
+      customControls(box) {
+        const row = el('div', 'row'), top = el('div', 'top', 'Circuit switch');
+        const b = el('button', 'seg' + (this.p.closed ? ' on' : ''), this.p.closed ? 'Closed' : 'Open');
+        b.onclick = () => { this.p.closed = !this.p.closed; b.textContent = this.p.closed ? 'Closed' : 'Open'; b.classList.toggle('on', this.p.closed) };
+        row.append(top, b); box.append(row);
+        const note = el('p', 'hint', 'Drag the pink jockey along the 100 cm constantan wire. The voltmeter reads the potential difference from the left end to the contact.');
+        box.append(note);
+      },
+      current() { return this.p.closed ? this.p.cell / (this.p.rheo + this.wireR) : 0 },
+      voltage() { return this.current() * this.wireR * this.p.pos / 100 },
+      down(p) { if (Math.abs(p.y - 294) < 32 && p.x >= 80 && p.x <= 820) this.dragJockey = true },
+      move(p) { if (this.dragJockey) this.p.pos = Math.max(0, Math.min(100, Math.round((p.x - 80) / 7.4))) },
+      up() { this.dragJockey = false },
+      draw() {
+        const wireY = 294, x0 = 80, x1 = 820, xJ = x0 + this.p.pos / 100 * (x1 - x0);
+        const line = (x1, y1, x2, y2, col = '#8c98a8', w = 3) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke() };
+        const box = (x, y, w, h, fill, stroke = '#8995a5', r = 8) => { ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; rr(x, y, w, h, r); ctx.fill(); ctx.stroke() };
+        const txt = (s, x, y, size = 12, col = '#3d4451', align = 'center', weight = '') => { ctx.fillStyle = col; ctx.font = weight + ' ' + size + 'px system-ui'; ctx.textAlign = align; ctx.fillText(s, x, y) };
+        // circuit wiring: cell -> ammeter -> rheostat -> full resistance wire -> return
+        line(80, 174, 80, 130); line(80, 130, 180, 130); line(260, 130, 360, 130);
+        line(440, 130, 550, 130); line(650, 130, 820, 130); line(820, 130, 820, 294);
+        line(820, 294, 80, 294, '#bd8b68', 5); line(80, 294, 80, 174);
+        // Cell
+        box(40, 174, 80, 54, '#e6edf8', '#8297b8');
+        line(73, 185, 73, 216, '#56677f', 3); line(87, 192, 87, 209, '#56677f', 2);
+        txt(this.p.cell.toFixed(1) + ' V', 80, 246, 11, '#596b89');
+        txt('DC cell', 80, 164, 12, '#596b89');
+        // Switch
+        box(180, 108, 80, 44, '#f8e8ed', '#c98c9b');
+        line(194, 130, 210, 130, '#59616f', 2); line(210, 130, 238, this.p.closed ? 130 : 115, '#59616f', 3);
+        ctx.fillStyle = '#59616f'; ctx.beginPath(); ctx.arc(210, 130, 3, 0, Math.PI * 2); ctx.fill();
+        txt('Switch', 220, 99, 11);
+        txt(this.p.closed ? 'CLOSED' : 'OPEN', 220, 169, 10, this.p.closed ? '#4f8064' : '#bd7187');
+        // Ammeter
+        ctx.fillStyle = '#fffdf9'; ctx.strokeStyle = '#7d91ad'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(400, 130, 40, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        txt('A', 400, 137, 23, '#607b9d', 'center', '600'); txt('Ammeter', 400, 82, 11);
+        txt(this.current().toFixed(2) + ' A', 400, 187, 12, '#526e91', 'center', '600');
+        // Rheostat
+        box(550, 108, 100, 44, '#e8e1f4', '#9a8cc7');
+        line(565, 139, 635, 139, '#776a9f', 2);
+        for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(570 + i * 15, 139); ctx.lineTo(577 + i * 15, 119); ctx.lineTo(584 + i * 15, 139); ctx.strokeStyle = '#776a9f'; ctx.stroke() }
+        line(600, 93, 600, 118, '#c27d94', 2); line(594, 112, 600, 118, '#c27d94', 2); line(606, 112, 600, 118, '#c27d94', 2);
+        txt('Rheostat', 600, 82, 11); txt(this.p.rheo.toFixed(0) + ' Ω', 600, 169, 11, '#776a9f');
+        // Resistance wire and metre rule
+        box(68, 265, 764, 58, '#f6e7b8', '#b49a65', 5);
+        line(x0, wireY, x1, wireY, '#b87553', 5);
+        ctx.strokeStyle = '#806b45'; ctx.lineWidth = 1; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) { const x = x0 + (x1 - x0) * i / 100; ctx.moveTo(x, 270); ctx.lineTo(x, 270 + (i % 10 === 0 ? 12 : i % 5 === 0 ? 8 : 4)) }
+        ctx.stroke();
+        for (let i = 0; i <= 100; i += 10)txt(String(i), x0 + (x1 - x0) * i / 100, 260, 9, '#66583c');
+        txt('100 cm constantan / resistance wire', 450, 345, 12, '#806b45');
+        // Jockey contact and voltmeter connected to left end and selected point
+        line(xJ, wireY, xJ, 385, '#8d79b8', 2); line(80, wireY, 80, 385, '#8d79b8', 2);
+        line(80, 385, 408, 385, '#8d79b8', 2); line(492, 385, 540, 385, '#8d79b8', 2);
+        ctx.fillStyle = '#f2c9d3'; ctx.strokeStyle = '#c98c9b'; rr(xJ - 12, wireY - 25, 24, 28, 5); ctx.fill(); ctx.stroke();
+        line(xJ, wireY - 25, xJ, wireY - 38, '#c98c9b', 3);
+        txt('Movable jockey', xJ, 239, 10, '#a56e83');
+        // Voltmeter
+        ctx.fillStyle = '#fffdf9'; ctx.strokeStyle = '#9a8cc7'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(450, 385, 42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        txt('V', 450, 392, 23, '#897bb2', 'center', '600'); txt('Voltmeter', 450, 438, 11, '#897bb2');
+        txt(this.voltage().toFixed(2) + ' V', 450, 460, 12, '#75679e', 'center', '600');
+        // Current direction and labels
+        if (this.p.closed) {
+          ctx.fillStyle = '#6f8fba'; ctx.beginPath(); ctx.moveTo(310, 120); ctx.lineTo(322, 130); ctx.lineTo(310, 140); ctx.closePath(); ctx.fill();
+          txt('Conventional current', 320, 207, 10, '#6f8fba');
+        }
+        txt('Drag contact', xJ, 371, 10, '#a56e83');
+        // Model note
+        box(615, 365, 225, 77, '#edf3ec', '#b8cbbd', 8);
+        txt('Wire resistance: 5.00 Ω total', 727, 386, 11, '#52715c');
+        txt('R(x) = 5.00 × x / 100 Ω', 727, 405, 11, '#52715c');
+        txt('V(x) = I × R(x)', 727, 424, 11, '#52715c');
+      },
+      read() {
+        const I = this.current(), Rseg = this.wireR * this.p.pos / 100, V = this.voltage();
+        return [
+          ['Cell emf', this.p.cell.toFixed(2) + ' V'], ['Switch', this.p.closed ? 'Closed' : 'Open'],
+          ['Rheostat', this.p.rheo.toFixed(2) + ' Ω'], ['Wire length selected', this.p.pos.toFixed(0) + ' cm'],
+          ['Wire resistance selected', Rseg.toFixed(2) + ' Ω'], ['Total circuit resistance', (this.p.rheo + this.wireR).toFixed(2) + ' Ω'],
+          ['Ammeter', I.toFixed(2) + ' A'], ['Voltmeter', V.toFixed(2) + ' V']
+        ];
+      }
+    };
+
+    /* ---- 5. Spring + slotted masses ---- */
+    M.spring = {
+      name: 'Spring & masses', p: { n: 2, damp: 3 }, K: 25, L0: 80, TOP: 44,
+      ctl: [{ k: 'n', l: 'Slotted masses (100 g each, hanger 100 g)', u: '', min: 0, max: 8, step: 1 }, { k: 'damp', l: 'Damping', u: '', min: 1, max: 10, step: 1 }],
+      build() {
+        this.m = .1 + .1 * this.p.n; this.y0 = this.TOP + this.L0 + 5;
+        this.main = Bodies.rectangle(450, this.y0, 40, 10, { inertia: Infinity, collisionFilter: NOCOL, frictionAir: this.p.damp * .0005 }); Body.setMass(this.main, this.m); Composite.add(world, this.main)
+      },
+      hit(p) { const y = this.main.position.y; return Math.abs(p.x - 450) < 26 && p.y > y - 10 && p.y < y + 14 + 8 * this.p.n },
+      grab(p) { this.go = this.main.position.y - p.y },
+      dragHeld(p) { Body.setPosition(this.main, { x: 450, y: Math.max(this.TOP + 30, Math.min(380, p.y + this.go)) }) },
+      onRelease() { this.y0 = this.main.position.y },
+      pre() {
+        const b = this.main; if (b.isStatic) return; const ext = (b.position.y - 5 - this.TOP - this.L0) / PX;
+        Body.applyForce(b, b.position, { x: 0, y: -this.K * ext * PX / 1e6 }); Body.setPosition(b, { x: 450, y: b.position.y }); Body.setVelocity(b, { x: 0, y: b.velocity.y })
+      },
+      draw() {
+        stand(300, 30, this.TOP, 450); const y = this.main.position.y, bot = y - 5, N = 16, n = this.p.n;
+        ctx.strokeStyle = '#8fa3bf'; ctx.lineWidth = 2.2; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(450, this.TOP); ctx.lineTo(450, this.TOP + 8);
+        for (let i = 1; i < N; i++)ctx.lineTo(450 + (i % 2 ? 10 : -10), this.TOP + 8 + (bot - this.TOP - 16) * i / N);
+        ctx.lineTo(450, bot - 8); ctx.lineTo(450, bot); ctx.stroke();
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 2;
+        ctx.fillStyle = metalH(430, 40); ctx.fillRect(448, y + 5, 4, 8 * n + 12); rr(430, y - 5, 40, 10, 3); ctx.fill(); ctx.strokeStyle = '#7b8794'; ctx.lineWidth = 1; ctx.stroke();
+        for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? '#c7dcef' : '#f2cdd6'; rr(432, y + 8 + i * 8, 36, 7, 2); ctx.fill(); ctx.strokeStyle = '#8a9bb0'; ctx.stroke() }
+        ctx.restore()
+      },
+      read() { const b = this.main; return [['Hanging mass', Math.round(this.m * 1000) + ' g'], ['Hanger moved from start', ((b.position.y - this.y0) / 4).toFixed(1) + ' cm (down +)'], ['Velocity (down +)', (b.velocity.y / DT * 1000 / PX).toFixed(2) + ' m/s']] }
+    };
+
+    /* ---- 6. Pivot + beam with slotted weights (moments) ---- */
+    M.moments = {
+      name: 'Moments & beam', p: { piv: 50, m1: 200, x1: 30, m2: 100, x2: 80 },
+      ctl: [{ k: 'piv', l: 'Pivot position (cm mark)', u: 'cm', min: 30, max: 70, step: 1 }, { k: 'm1', l: 'Left mass', u: 'g', min: 0, max: 500, step: 50 }, { k: 'x1', l: 'Left mass position', u: 'cm', min: 0, max: 100, step: 1 }, { k: 'm2', l: 'Right mass', u: 'g', min: 0, max: 500, step: 50 }, { k: 'x2', l: 'Right mass position', u: 'cm', min: 0, max: 100, step: 1 }],
+      BY: 250, auto: false, TH: .42,
+      build() {
+        const p = this.p, x0 = 450 - p.piv * 4, BF = { category: 2, mask: 4 }; this.x0 = x0;
+        const part = (x, y, w, h, m) => Bodies.rectangle(x, y, w, h, { density: m / (w * h), collisionFilter: BF, friction: .3, restitution: 0 });
+        const parts = [part(x0 + 200, this.BY, 400, 20, .1)];
+        [[p.m1, p.x1], [p.m2, p.x2]].forEach(([m, c]) => { if (m > 0) parts.push(part(x0 + c * 4, this.BY, 8, 8, m / 1000)) });
+        const b = this.main = Body.create({ parts, frictionAir: .01, collisionFilter: BF });
+        this.off = { x: x0 + 200 - b.position.x, y: this.BY - b.position.y };
+        // stop blocks standing on the bench: the beam comes to rest on them at about 24 degrees
+        const th = this.TH, dl = p.piv * 4 * .92, dr = (100 - p.piv) * 4 * .92, c = Math.cos(th), s = Math.sin(th);
+        this.stops = [{ x: 450 - dl * c, y: this.BY + dl * s + 10 * c }, { x: 450 + dr * c, y: this.BY + dr * s + 10 * c }];
+        const blocks = this.stops.map(q => Bodies.rectangle(q.x, (q.y + BENCH) / 2, 24, BENCH - q.y, { isStatic: true, collisionFilter: { category: 4, mask: 2 }, friction: .5 }));
+        Composite.add(world, [...blocks, b, Constraint.create({ pointA: { x: 450, y: this.BY }, bodyB: b, pointB: { x: this.off.x + (p.piv - 50) * 4, y: this.off.y }, length: 0, stiffness: 1 })])
+      },
+      pre() { const b = this.main; if (!b.isStatic && Math.abs(b.angle) > this.TH) { Body.setAngle(b, Math.sign(b.angle) * this.TH); Body.setAngularVelocity(b, 0) } },
+      pt(c) { const b = this.main, q = { x: this.off.x + (c - 50) * 4, y: this.off.y }, s = Math.sin(b.angle), k = Math.cos(b.angle); return { x: b.position.x + q.x * k - q.y * s, y: b.position.y + q.x * s + q.y * k } },
+      draw() {
+        ctx.fillStyle = 'rgba(60,70,60,.16)'; ctx.beginPath(); ctx.ellipse(450, BENCH + 3, 60, 5, 0, 0, 7); ctx.fill();
+        this.stops.forEach(q => { ctx.fillStyle = '#e0d6f2'; ctx.strokeStyle = '#9a8cc7'; ctx.lineWidth = 1; rr(q.x - 12, q.y, 24, BENCH - q.y, 3); ctx.fill(); ctx.stroke() });
+        ctx.lineWidth = 1; ctx.strokeStyle = '#7b8794'; ctx.fillStyle = metalH(400, 100); rr(400, BENCH - 10, 100, 10, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = metalH(440, 20); ctx.fillRect(440, 310, 20, BENCH - 320); ctx.strokeRect(440, 310, 20, BENCH - 320);
+        ctx.fillStyle = '#f2c9d3'; ctx.beginPath(); ctx.moveTo(450, this.BY + 10); ctx.lineTo(424, 310); ctx.lineTo(476, 310); ctx.closePath(); ctx.fill(); ctx.stroke();
+        const b = this.main; ctx.save(); ctx.translate(b.position.x, b.position.y); ctx.rotate(b.angle);
+        const ox = this.off.x - 200, oy = this.off.y - 10, g = ctx.createLinearGradient(0, oy, 0, oy + 20); g.addColorStop(0, '#f6e7b8'); g.addColorStop(1, '#e2c98c');
+        ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 3; ctx.fillStyle = g; rr(ox, oy, 400, 20, 2); ctx.fill(); ctx.shadowColor = 'transparent';
+        ctx.strokeStyle = '#a98a55'; ctx.stroke(); ctx.fillStyle = '#6b5530'; ctx.font = '7px monospace'; ctx.textAlign = 'center'; ctx.beginPath();
+        for (let i = 0; i <= 100; i++) { const x = ox + i * 4, t = i % 10 == 0 ? 9 : i % 5 == 0 ? 6 : 3.5; ctx.moveTo(x, oy); ctx.lineTo(x, oy + t) } ctx.stroke();
+        for (let i = 0; i <= 100; i += 10)ctx.fillText(i, ox + i * 4, oy + 18); ctx.restore();
+        [[this.p.m1, this.p.x1], [this.p.m2, this.p.x2]].forEach(([m, c]) => {
+          if (m <= 0) return; const q = this.pt(c), n = m / 50;
+          ctx.strokeStyle = '#59616f'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(q.x, q.y + 34); ctx.stroke();
+          ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 2; ctx.fillStyle = '#d6dde6'; rr(q.x - 13, q.y + 32, 26, 5, 2); ctx.fill();
+          for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? '#c7dcef' : '#f2cdd6'; rr(q.x - 12, q.y + 37 + i * 6, 24, 5.5, 1.5); ctx.fill() } ctx.restore();
+          ctx.fillStyle = '#59616f'; ctx.font = '10px monospace'; ctx.textAlign = 'center'; ctx.fillText(m + ' g', q.x, q.y + 46 + n * 6)
+        })
+      },
+      read() { return [['Beam angle', deg(this.main.angle).toFixed(1) + '°'], ['Pivot at', this.p.piv + ' cm mark'], ['Left mass', this.p.m1 + ' g at ' + this.p.x1 + ' cm'], ['Right mass', this.p.m2 + ' g at ' + this.p.x2 + ' cm']] }
+    };
+
+    /* ---- 7 & 8. Precision instruments: no physics, just drawing + drag (zoomed scale panel on top) ---- */
+    const steelV = (y0, y1) => { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#f3f6f9'); g.addColorStop(.5, '#cfd8e1'); g.addColorStop(1, '#a9b5c1'); return g };
+    const rnd = (a, b, q) => { const n = Math.round((b - a) / q); return Math.round((a + Math.floor(Math.random() * (n + 1)) * q) * 1000) / 1000 };
+    const OBJN = { none: 'None (check zero)', wire: 'Wire', ball: 'Ball bearing', block: 'Block' };
+    function drawObj(k, size, sc, x, cy, bh) {
+      const s = size * sc; ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.22)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3; ctx.lineWidth = 1;
+      if (k == 'ball') { const g = ctx.createRadialGradient(x + s * .35, cy - s * .2, 2, x + s / 2, cy, s / 2); g.addColorStop(0, '#fff'); g.addColorStop(.5, '#c3cfe6'); g.addColorStop(1, '#7389b3'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x + s / 2, cy, s / 2, 0, 7); ctx.fill() }
+      else if (k == 'wire') { ctx.fillStyle = '#e0a98a'; ctx.strokeStyle = '#b57a5a'; ctx.beginPath(); ctx.arc(x + s / 2, cy, Math.max(s / 2, 1.5), 0, 7); ctx.fill(); ctx.stroke() }
+      else if (k == 'block') { ctx.fillStyle = '#d8cdf0'; ctx.strokeStyle = '#9a8cc7'; rr(x, cy - bh / 2, s, bh, 2); ctx.fill(); ctx.stroke() }
+      ctx.restore(); if (k != 'none') { ctx.fillStyle = '#6b7280'; ctx.font = '11px system-ui'; ctx.textAlign = 'left'; ctx.fillText(OBJN[k] + (k == 'wire' ? ' (end view)' : ''), x, 462) }
+    }
+    function zoomFrame(h, fn) {
+      ctx.save(); rr(60, 14, 780, h, 12); ctx.fillStyle = '#fffdf9'; ctx.fill(); ctx.clip(); fn(); ctx.restore(); ctx.strokeStyle = '#7c9cc4'; ctx.lineWidth = 2; rr(60, 14, 780, h, 12); ctx.stroke();
+      ctx.fillStyle = '#6b7280'; ctx.font = '11px system-ui'; ctx.textAlign = 'left'; ctx.fillText('Zoomed scale view', 72, h + 4)
+    }
+    /* shared base: d = true jaw gap (mm), e = zero error (mm), reading = d + e */
+    const IB = {
+      inst: true, ctl: [], p: {}, kind: 'ball', zero: false, reveal: false, d: 0, size: 0, e: 0, gx: null,
+      minD() { return this.kind == 'none' ? 0 : this.size },
+      roll() { const r = this.rg[this.kind]; this.size = r ? rnd(r[0], r[1], this.q) : 0 },
+      rollE() { this.e = this.zero ? this.eList[Math.floor(Math.random() * this.eList.length)] : 0 },
+      build() { this.roll(); this.rollE(); this.d = 0; this.gx = null },
+      set(v) { this.d = Math.min(this.max, Math.max(this.minD(), +(Math.round(v / this.q) * this.q).toFixed(3))) },
+      setObj(k) { this.kind = k; this.roll(); this.set(this.d) },
+      nudge(s, m) { this.set(this.d + s * m * this.q) },
+      move(p) { if (this.gx != null) this.set(this.pos(p)) },
+      up() { this.gx = null },
+      info(rd) {
+        const rows = [['Object', OBJN[this.kind]], ['Zero error', this.zero ? 'present: find it' : 'none'], ['Jaws', this.d <= this.minD() + 1e-9 ? (this.kind == 'none' ? 'closed' : 'gripping object') : 'open']];
+        if (this.reveal) { rows.push(['Reading shown', rd(this.d + this.e)], ['Zero error value', rd(this.e)]); if (this.kind != 'none') rows.push(['True size', rd(this.size)]) } return rows
+      }
+    };
+
+    /* ---- Vernier caliper: 10 divisions = 9 mm, least count 0.1 mm = 0.01 cm ---- */
+    function calScales(x0, sc, yL, f, v, xa, xb) {
+      ctx.strokeStyle = '#3d4451'; ctx.fillStyle = '#3d4451'; ctx.lineWidth = f > 1 ? 1.4 : .8; ctx.textAlign = 'center'; ctx.font = (f > 1 ? 13 : 9) + 'px monospace';
+      const i0 = Math.max(0, Math.ceil((xa - x0) / sc)), i1 = Math.min(130, Math.floor((xb - x0) / sc)); ctx.beginPath();
+      for (let i = i0; i <= i1; i++) { const x = x0 + i * sc; ctx.moveTo(x, yL); ctx.lineTo(x, yL - (i % 10 == 0 ? 14 : i % 5 == 0 ? 10 : 7) * f) }
+      ctx.stroke(); for (let i = i0; i <= i1; i++)if (i % 10 == 0) ctx.fillText(i / 10, x0 + i * sc, yL - 14 * f - 3);
+      ctx.beginPath(); for (let k = 0; k <= 10; k++) { const x = x0 + (v + .9 * k) * sc; ctx.moveTo(x, yL); ctx.lineTo(x, yL + (k % 5 == 0 ? 12 : 8) * f) } ctx.stroke();
+      for (let k = 0; k <= 10; k++)if (f > 1 || k % 5 == 0) ctx.fillText(k, x0 + (v + .9 * k) * sc, yL + (k % 5 == 0 ? 12 : 8) * f + (f > 1 ? 14 : 9))
+    }
+    M.vernier = Object.assign({}, IB, {
+      name: 'Vernier caliper', q: .1, max: 100, rg: { wire: [1, 3], ball: [8, 22], block: [10, 40] }, eList: [-.2, -.1, .1, .2, .3],
+      X0: 70, SC: 6, YL: 262, fl: ['−1 mm', '−0.1', '+0.1', '+1 mm'],
+      pos(p) { return (p.x - this.gx - this.X0) / this.SC },
+      geo() { const v = this.d + this.e; return { xj: this.X0 + this.d * this.SC, xv: this.X0 + v * this.SC, v } },
+      down(p) {
+        const { xj, xv } = this.geo(), { YL, SC } = this, l = Math.min(xj, xv - 8), r = xv + 9 * SC + 16;
+        if (p.y >= YL && p.y <= 440 && ((p.y <= YL + 36 && p.x >= l && p.x <= r) || (p.x >= xj && p.x <= xj + 26))) this.gx = p.x - xj
+      },
+      draw() {
+        const { X0, SC, YL } = this, { xj, xv, v } = this.geo(), end = X0 + 130 * SC;
+        drawObj(this.kind, this.size, SC, X0, 360, 90);
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4; ctx.strokeStyle = '#7b8794'; ctx.lineWidth = 1;
+        ctx.fillStyle = steelV(YL - 38, 440); rr(X0 - 26, YL - 38, 26, 440 - YL + 38, 3); ctx.fill(); ctx.stroke();
+        rr(X0 - 34, YL - 38, 130 * SC + 52, 38, 4); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = steelV(YL, 440); rr(xj, YL, 26, 440 - YL, 3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#cfe6f5'; const pl = Math.min(xj, xv - 8); rr(pl, YL, xv + 9 * SC + 16 - pl, 36, 3); ctx.fill(); ctx.stroke(); ctx.restore();
+        calScales(X0, SC, YL, 1, v, X0, end);
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#d4789a'; ctx.lineWidth = 1.2; ctx.strokeRect(xv - 10, YL - 20, 9 * SC + 28, 60); ctx.setLineDash([]);
+        zoomFrame(152, () => {
+          const scz = 20, yz = 90, x0z = 450 - (v + 4.5) * scz;
+          ctx.fillStyle = steelV(yz - 72, yz); ctx.fillRect(60, yz - 72, 780, 72); ctx.fillStyle = '#cfe6f5'; ctx.fillRect(450 - 5.7 * scz, yz, 11.4 * scz, 70);
+          ctx.fillStyle = 'rgba(110,120,130,.6)'; ctx.fillRect(60, yz - 1, 780, 2); calScales(x0z, scz, yz, 2, v, 60, 840)
+        })
+      },
+      read() { return this.info(r => (r / 10).toFixed(2) + ' cm') }
+    });
+
+    /* ---- Micrometer screw gauge: pitch 0.5 mm, 50 thimble divisions, least count 0.01 mm ---- */
+    function microScale(xE, sc, yD, rT, R, xa, xb, f) {
+      ctx.strokeStyle = '#3d4451'; ctx.fillStyle = '#3d4451'; ctx.lineWidth = f > 1 ? 1.5 : .8; ctx.textAlign = 'center'; ctx.font = (f > 1 ? 13 : 8) + 'px monospace';
+      ctx.beginPath(); ctx.moveTo(xa, yD); ctx.lineTo(xE, yD);
+      for (let i = 0; i <= 50; i++) { const x = xE + (.5 * i - R) * sc; if (x < xa || x > xE) continue; ctx.moveTo(x, yD); ctx.lineTo(x, yD + (i % 2 ? 6 : -8) * f) } ctx.stroke();
+      for (let i = 0; i <= 50; i++) { const x = xE + (.5 * i - R) * sc; if (x >= xa && x <= xE && (f > 1 ? i % 2 == 0 : i % 10 == 0)) ctx.fillText(i / 2, x, yD - 8 * f - 3) }
+      const nr = (((R % .5) + .5) % .5) * 100, L = xb - xE; if (L <= 0) return;
+      const g = ctx.createLinearGradient(0, yD - rT, 0, yD + rT); g.addColorStop(0, '#b9afdc'); g.addColorStop(.35, '#f4f1fb'); g.addColorStop(.65, '#d9d2ee'); g.addColorStop(1, '#9d92c6');
+      ctx.fillStyle = g; ctx.fillRect(xE, yD - rT, L, 2 * rT); ctx.strokeStyle = '#7d70ad'; ctx.lineWidth = 1.2; ctx.strokeRect(xE, yD - rT, L, 2 * rT);
+      ctx.strokeStyle = '#3d4451'; ctx.fillStyle = '#3d4451'; ctx.lineWidth = f > 1 ? 1.3 : .7; ctx.textAlign = 'left'; const tl = rT * .3; ctx.beginPath();
+      for (let n = 0; n < 50; n++) { const th = 6.2832 * (n - nr) / 50; if (Math.cos(th) <= .05) continue; const y = yD - rT * Math.sin(th); ctx.moveTo(xE, y); ctx.lineTo(xE + tl * (n % 5 ? .6 : 1), y) } ctx.stroke();
+      for (let n = 0; n < 50; n += 5) { const th = 6.2832 * (n - nr) / 50; if (Math.cos(th) > .2) ctx.fillText(n, xE + tl + 4, yD - rT * Math.sin(th) + (f > 1 ? 4 : 3)) }
+    }
+    M.micrometer = Object.assign({}, IB, {
+      name: 'Micrometer', q: .01, max: 25, rg: { wire: [.3, 1.5], ball: [4, 9], block: [2, 10] }, eList: [-.03, -.02, .01, .02, .04],
+      XA: 70, SC: 14, YA: 330, LT: 130, TL: 16, fl: ['−0.1 mm', '−0.01', '+0.01', '+0.1 mm'],
+      pos(p) { return (p.x - this.gx - this.XA - this.LT) / this.SC },
+      down(p) { const xE = this.XA + this.LT + this.d * this.SC; if (p.x >= xE && p.x <= xE + this.TL * this.SC + 36 && Math.abs(p.y - this.YA) < 30) this.gx = p.x - xE },
+      draw() {
+        const { XA, SC, YA, LT, TL } = this, R = this.d + this.e, xs = XA + this.d * SC, XB = XA + LT, xE = XB + this.d * SC;
+        drawObj(this.kind, this.size, SC, XA, YA, 100);
+        ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.2)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4; ctx.strokeStyle = '#7b8794'; ctx.lineWidth = 1;
+        ctx.fillStyle = steelV(YA - 9, YA + 9); ctx.fillRect(xs, YA - 9, xE - xs, 18);
+        ctx.fillStyle = '#f2c9d3'; ctx.beginPath(); ctx.moveTo(XA - 80, YA + 60); ctx.lineTo(XA - 80, YA - 100); ctx.lineTo(XB - 12, YA - 100); ctx.lineTo(XB - 12, YA - 20); ctx.lineTo(XB - 44, YA - 20); ctx.lineTo(XB - 44, YA - 72); ctx.lineTo(XA - 40, YA - 72); ctx.lineTo(XA - 40, YA + 60); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = steelV(YA - 22, YA + 22); rr(XB - 44, YA - 22, 34, 44, 3); ctx.fill(); ctx.stroke(); rr(XA - 40, YA - 14, 40, 28, 2); ctx.fill(); ctx.stroke();
+        const bg = ctx.createLinearGradient(0, YA - 20, 0, YA + 20); bg.addColorStop(0, '#f6f8fa'); bg.addColorStop(.5, '#dfe6ed'); bg.addColorStop(1, '#b7c2ce'); ctx.fillStyle = bg; rr(XB - 10, YA - 20, 25.4 * SC + 10, 40, 3); ctx.fill(); ctx.stroke(); ctx.restore();
+        microScale(xE, SC, YA, 28, R, XB - 10, xE + TL * SC, 1);
+        ctx.fillStyle = '#f2c9d3'; ctx.strokeStyle = '#c98c9b'; rr(xE + TL * SC, YA - 18, 36, 36, 6); ctx.fill(); ctx.stroke();
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = '#d4789a'; ctx.lineWidth = 1.2; ctx.strokeRect(xE - 70, YA - 34, 110, 68); ctx.setLineDash([]);
+        zoomFrame(172, () => {
+          const yD = 100, xEz = 340, g = ctx.createLinearGradient(0, yD - 44, 0, yD + 44); g.addColorStop(0, '#f6f8fa'); g.addColorStop(.5, '#dfe6ed'); g.addColorStop(1, '#b7c2ce');
+          ctx.fillStyle = g; ctx.fillRect(60, yD - 44, xEz - 60, 88); microScale(xEz, 50, yD, 72, R, 60, 840, 3)
+        })
+      },
+      read() { return this.info(r => r.toFixed(2) + ' mm') }
+    });
+
+    /* ================= TOOLS: RULER, LOUPE, STOPWATCH ================= */
+    const T = { ruler: true, sw: true, loupe: false, insp: true };
+    const R = { x: 120, y: 430, ang: 0, len: 100, drag: null, gx: 0, gy: 0 }, ptr = { x: 0, y: 0, in: false };
+    const rh = () => R.len == 30 ? 24 : 28;
+    function rHit(p) {
+      const dx = p.x - R.x, dy = p.y - R.y, c = Math.cos(R.ang), s = Math.sin(R.ang), lx = dx * c + dy * s, ly = -dx * s + dy * c;
+      return lx >= 0 && lx <= R.len * 4 && ly >= 0 && ly <= rh() ? { lx, ly } : null
+    }
+    function drawRuler() {
+      const L = R.len * 4, h = rh(); ctx.save(); ctx.translate(R.x, R.y); ctx.rotate(R.ang);
+      ctx.shadowColor = 'rgba(0,0,0,.22)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.fillStyle = R.len == 30 ? 'rgba(207,230,245,.82)' : '#f6e7b8'; rr(0, 0, L, h, 2); ctx.fill(); ctx.shadowColor = 'transparent';
+      ctx.strokeStyle = '#8f7a4d'; ctx.lineWidth = .8; ctx.stroke(); ctx.beginPath(); ctx.lineWidth = .5;
+      for (let i = 0; i <= R.len * 10; i++) { const x = i * .4, t = i % 10 == 0 ? 9 : i % 5 == 0 ? 6 : 3.5; ctx.moveTo(x, 0); ctx.lineTo(x, t) } ctx.stroke();
+      ctx.fillStyle = '#4f4630'; ctx.font = '7px monospace'; ctx.textAlign = 'center'; const st = R.len == 30 ? 5 : 10;
+      for (let i = 0; i <= R.len; i += st)ctx.fillText(i, i * 4, 18);
+      ctx.fillStyle = '#f4a8b8'; ctx.beginPath(); ctx.arc(L - 10, h / 2, 5, 0, 7); ctx.fill(); ctx.strokeStyle = '#c46b83'; ctx.stroke(); ctx.restore()
+    }
+    function drawLoupe() {
+      if (!T.loupe || !ptr.in) return; const r = 64, z = 5, lx = Math.min(Math.max(ptr.x + 90, r), W - r), ly = Math.max(ptr.y - 90, r);
+      ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, r, 0, 7); ctx.clip(); ctx.fillStyle = '#fffdf9'; ctx.fill();
+      const s = 2 * r / z; ctx.drawImage(cv, (ptr.x - s / 2) * dpr, (ptr.y - s / 2) * dpr, s * dpr, s * dpr, lx - r, ly - r, 2 * r, 2 * r);
+      ctx.strokeStyle = 'rgba(220,90,120,.8)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(lx - 8, ly); ctx.lineTo(lx + 8, ly); ctx.moveTo(lx, ly - 8); ctx.lineTo(lx, ly + 8); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = '#7c9cc4'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(lx, ly, r, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#7c9cc4'; ctx.font = '10px monospace'; ctx.textAlign = 'center'; ctx.fillText('×5', lx, ly + r + 14)
+    }
+
+    const SW = { run: false, t0: 0, el: 0, laps: [] };
+    const swT = () => SW.run ? Math.max(0, simT - SW.t0) : SW.el, fmt = t => { const m = Math.floor(t / 60); return String(m).padStart(2, '0') + ':' + (t - m * 60).toFixed(2).padStart(5, '0') };
+    const jd = () => $('#jit').checked ? Math.max(0, gauss(.15, .05)) : 0;
+    function swReset() { SW.run = false; SW.el = 0; SW.laps = []; swUI() }
+    function swUI() {
+      $('#swGo').textContent = SW.run ? 'Stop' : 'Start'; $('#swLap').textContent = SW.run ? 'Lap' : 'Reset';
+      $('#laps').textContent = SW.laps.slice(-3).map((t, i, a) => 'Lap ' + (SW.laps.length - a.length + i + 1) + ': ' + fmt(t)).join('  ')
+    }
+    $('#swGo').onclick = () => { if (!SW.run) { SW.t0 = simT + jd(); SW.run = true } else { SW.el = Math.max(0, simT + jd() - SW.t0); SW.run = false } swUI() };
+    $('#swLap').onclick = () => { if (SW.run) SW.laps.push(swT()); else swReset(); swUI() };
+
+    /* ================= UI ================= */
+    const bar = $('#bar');
+    Object.keys(M).forEach(id => { const b = el('button', 'seg', M[id].name); b.onclick = () => select(id); bar.append(b); M[id].btn = b });
+    bar.append(el('span', 'sep'));
+    [['ruler', 'Ruler', 'cRuler'], ['sw', 'Stopwatch', 'cSw'], ['loupe', 'Zoom loupe', null], ['insp', 'Inspector', 'cInsp']].forEach(([k, t, c]) => {
+      const b = el('button', 'tog' + (T[k] ? ' on' : ''), t); b.onclick = () => { T[k] = !T[k]; b.classList.toggle('on', T[k]); if (c) $('#' + c).hidden = !T[k] }; bar.append(b); if (c) $('#' + c).hidden = !T[k]
+    });
+    function clearWorld() { Composite.clear(world, false, true); dragC = null }
+    function rebuild() { clearWorld(); hd = false; cur.build(); if (cur.main) { held = true; setHold(cur.main, true) } upd() }
+    function select(id) {
+      cur = M[id]; Object.values(M).forEach(m => m.btn.classList.toggle('on', m === cur));
+      const box = $('#ctl'); box.innerHTML = '';
+      cur.ctl.forEach(c => {
+        const row = el('label', 'row'), v = el('b', '', cur.p[c.k] + ' ' + c.u), top = el('div', 'top', c.l), i = el('input'); top.append(v);
+        i.type = 'range'; i.min = c.min; i.max = c.max; i.step = c.step; i.value = cur.p[c.k];
+        i.oninput = () => { cur.p[c.k] = +i.value; v.textContent = i.value + ' ' + c.u; rebuild() }; row.append(top, i); box.append(row)
+      });
+      rebuild(); $('#cInst').hidden = !cur.inst || !!cur.hideInst; $('#bHold').hidden = !!cur.inst; $('#hint').hidden = !!cur.inst; if (cur.inst && !cur.hideInst) syncInst(); if (cur.customControls) cur.customControls(box)
+    }
+    function upd() { $('#bHold').textContent = held ? 'Release' : 'Hold'; $('#bPause').textContent = paused ? 'Resume' : 'Pause' }
+    function syncInst() {
+      document.querySelectorAll('#objs button').forEach(b => b.classList.toggle('on', b.dataset.k == cur.kind));
+      $('#zeroE').checked = cur.zero; $('#rev').checked = cur.reveal; document.querySelectorAll('#fine button').forEach((b, i) => b.textContent = cur.fl[i])
+    }
+    function doRelease() {
+      if (!held || !cur.main) return; held = false; setHold(cur.main, false); cur.onRelease && cur.onRelease();
+      if (cur.auto !== false && $('#auto').checked) { SW.run = true; SW.t0 = simT; SW.el = 0; SW.laps = []; swUI() }   // reset & start at the moment of release
+      upd()
+    }
+    $('#bHold').onclick = () => { if (held) doRelease(); else { held = true; setHold(cur.main, true); upd() } };
+    $('#bReset').onclick = () => { rebuild(); swReset() };
+    $('#bPause').onclick = () => { paused = !paused; upd() };
+    $('#r30').onclick = () => { R.len = 30 }; $('#r100').onclick = () => { R.len = 100 };
+    $('#rot').oninput = e => { R.ang = rad(+e.target.value) };
+    const syncRot = () => { const d = ((Math.round(deg(R.ang)) % 360) + 360) % 360; $('#rot').value = d; $('#rv').textContent = d + '°' };
+
+    /* ---- pointer: ruler first, then physics drag ---- */
+    const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height } };
+    cv.addEventListener('pointerdown', e => {
+      const p = pos(e); cv.setPointerCapture(e.pointerId);
+      if (T.ruler && !cur.inst) { const h = rHit(p); if (h) { R.drag = h.lx > R.len * 4 - 26 ? 'rot' : 'mv'; R.gx = p.x - R.x; R.gy = p.y - R.y; return } }
+      if (cur.inst) { cur.down(p); return }
+      const b = cur.main; if (!(cur.hit ? cur.hit(p) : Query.point([b], p).length)) return;
+      if (held) { if (cur.dragHeld) { cur.grab && cur.grab(p); hd = true } return }   // held: reposition only, release via button
+      const c = Math.cos(-b.angle), s = Math.sin(-b.angle), dx = p.x - b.position.x, dy = p.y - b.position.y;
+      dragC = Constraint.create({ pointA: p, bodyB: b, pointB: { x: dx * c - dy * s, y: dx * s + dy * c }, length: 0, stiffness: .12, damping: .1 }); Composite.add(world, dragC)
+    });
+    cv.addEventListener('pointermove', e => {
+      const p = pos(e); ptr.x = p.x; ptr.y = p.y; ptr.in = true;
+      if (R.drag == 'mv') { R.x = p.x - R.gx; R.y = p.y - R.gy } else if (R.drag == 'rot') { R.ang = Math.atan2(p.y - R.y, p.x - R.x); syncRot() }
+      else if (cur.inst) cur.move(p);
+      else if (hd) cur.dragHeld(p);
+      else if (dragC) dragC.pointA = { x: p.x, y: p.y }
+    });
+    const up = () => { R.drag = null; hd = false; if (cur.inst) cur.up(); if (dragC) { Composite.remove(world, dragC); dragC = null } };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('pointerleave', () => { ptr.in = false });
+    cv.addEventListener('wheel', e => { if (!cur.inst) return; e.preventDefault(); cur.nudge(e.deltaY < 0 ? 1 : -1, e.shiftKey ? 10 : 1) }, { passive: false });
+
+    /* ---- main loop ---- */
+    function render() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); bench(); cur.draw(); if (T.ruler && !cur.inst) drawRuler(); drawLoupe();
+      if (T.sw) $('#swd').textContent = fmt(swT())
+    }
+    let last = performance.now(), acc = 0;
+    function frame(t) {
+      const dt = Math.min(t - last, 50); last = t;
+      if (!paused) { acc += dt; while (acc >= DT) { Engine.update(engine, DT); simT += DT / 1000; acc -= DT } }
+      render(); requestAnimationFrame(frame)
+    }
+    setInterval(() => {
+      if (!T.insp) return; const rows = cur.read(); if (T.ruler) rows.push(['Ruler angle', $('#rv').textContent]);
+      $('#insp').innerHTML = rows.map(r => '<div class="kv"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>').join('')
+    }, 100);
+    /* instrument card wiring */
+    [['none', 'None'], ['wire', 'Wire'], ['ball', 'Ball'], ['block', 'Block']].forEach(([k, t]) => { const b = el('button', 'seg', t); b.dataset.k = k; b.onclick = () => { cur.setObj(k); syncInst() }; $('#objs').append(b) });
+    [[-1, 10], [-1, 1], [1, 1], [1, 10]].forEach(([s, m]) => { const b = el('button'); b.onclick = () => cur.nudge(s, m); $('#fine').append(b) });
+    $('#zeroE').onchange = e => { cur.zero = e.target.checked; cur.rollE() };
+    $('#rev').onchange = e => { cur.reveal = e.target.checked };
+    select('pendulum'); swUI(); syncRot(); requestAnimationFrame(frame);
+
+    /* ================= PAPER 3 LAB NOTEBOOK ================= */
+    (() => {
+      const $n = id => document.getElementById(id), table = $n('nbtable');
+      let cols = [{ name: 'x', unit: 'cm', precision: 'auto' }, { name: 'V', unit: 'V', precision: 'auto' }];
+      let rows = Array.from({ length: 5 }, () => ['', '']);
+      let selected = 0;
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      function render() {
+        table.tHead.innerHTML = ''; const hr = document.createElement('tr');
+        cols.forEach((c, j) => { const th = document.createElement('th'); th.innerHTML = `<input aria-label="Column ${j + 1} header" value="${esc(c.name)}" data-head="${j}"><div style="display:flex;gap:3px;margin-top:3px"><span style="align-self:center">/</span><input aria-label="Column ${j + 1} unit" value="${esc(c.unit)}" data-unit="${j}"></div>`; hr.append(th) });
+        const act = document.createElement('th'); act.textContent = 'Row'; hr.append(act); table.tHead.append(hr);
+        const tb = table.tBodies[0]; tb.innerHTML = ''; rows.forEach((r, i) => { const tr = document.createElement('tr'); cols.forEach((c, j) => { const td = document.createElement('td'); td.innerHTML = `<input aria-label="Row ${i + 1}, ${c.name}" value="${esc(r[j])}" data-r="${i}" data-c="${j}" inputmode="decimal">`; tr.append(td) }); const n = document.createElement('td'); n.textContent = i + 1; tr.append(n); tb.append(tr) });
+        table.querySelectorAll('[data-head]').forEach(x => x.onchange = () => { cols[+x.dataset.head].name = x.value; updateSelectors(); refresh() });;
+        table.querySelectorAll('[data-unit]').forEach(x => x.onchange = () => { cols[+x.dataset.unit].unit = x.value; updateSelectors(); refresh() });
+        table.querySelectorAll('[data-r]').forEach(x => x.oninput = () => { rows[+x.dataset.r][+x.dataset.c] = x.value; refresh() });
+        updateSelectors(); check(); plot();
+      }
+      function updateSelectors() {
+        const oldX = $n('nbX').value, oldY = $n('nbY').value;[$n('nbX'), $n('nbY')].forEach((s, k) => { s.innerHTML = ''; cols.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${c.name} / ${c.unit || 'unit missing'}`; s.append(o) }); s.value = (k ? oldY : oldX) < cols.length ? (k ? oldY : oldX) : Math.min(k, cols.length - 1) });
+        const pc = $n('nbPrecisionCol'); pc.innerHTML = ''; cols.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${c.name} / ${c.unit || 'unit missing'}`; pc.append(o) }); pc.value = selected; const ps = $n('nbPrecision'); ps.innerHTML = '';[['auto', 'Auto (most common)'], ['0', '0 d.p.'], ['1', '1 d.p.'], ['2', '2 d.p.'], ['3', '3 d.p.'], ['4', '4 d.p.']].forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; ps.append(o) }); ps.value = cols[selected]?.precision || 'auto';
+      }
+      function decimals(v) { const m = String(v).trim().match(/^[+-]?(?:\d+(?:\.(\d*))?|\.(\d+))$/); return m ? (m[1] || '').length : null }
+      function check() {
+        const issues = [], checks = []; let earned = 0, total = 0; const add = (ok, msg) => { total++; if (ok) earned++; else issues.push(msg) };
+        cols.forEach((c, j) => {
+          add(!!c.name.trim() && !!c.unit.trim(), `Column ${j + 1}: add a clear header and unit.`);
+          const vals = rows.map((r, i) => ({ v: String(r[j] ?? '').trim(), i }));
+          vals.forEach(o => { if (!o.v) add(false, `Row ${o.i + 1}, ${c.name || 'column ' + (j + 1)}: blank cell.`); else if (decimals(o.v) === null) add(false, `Row ${o.i + 1}, ${c.name || 'column ' + (j + 1)}: “${o.v}” is not a plain numeric reading.`) });
+          // Decimal-place consistency is assessed only for non-empty, valid numeric readings.
+          // Blank and non-numeric cells are reported independently above and never enter this test.
+          const numericCells = vals.filter(o => o.v !== '' && decimals(o.v) !== null);
+          if (numericCells.length) {
+            const freq = {}; numericCells.forEach(o => { const dp = decimals(o.v); freq[dp] = (freq[dp] || 0) + 1 });
+            const expected = c.precision === 'auto' ? +Object.keys(freq).sort((a, b) => freq[b] - freq[a] || a - b)[0] : +c.precision;
+            numericCells.forEach(o => { const dp = decimals(o.v); add(dp === expected, `Row ${o.i + 1}, ${c.name || 'column ' + (j + 1)}: ${dp} d.p.; expected ${expected} d.p.`) });
+          } else add(false, `Column ${j + 1}: no numeric readings to assess precision.`);
+        });
+        const percent = total ? Math.round(earned / total * 100) : 0; $n('nbmark').textContent = `${earned}/${total}`; $n('nbstatus').textContent = `${percent}% of rule checks passed`;
+        $n('nbchecks').textContent = `${cols.length} column(s) · ${rows.length} row(s) · ${issues.length} issue(s) · checks passed: ${earned}`;
+        $n('nbissues').innerHTML = issues.length ? issues.map(x => `<li>${esc(x)}</li>`).join('') : '<li>All current checks passed.</li>';
+        table.querySelectorAll('td[data-unused]').forEach(() => { }); table.querySelectorAll('tbody tr').forEach((tr, i) => tr.querySelectorAll('td').forEach((td, j) => { td.classList.remove('bad', 'warn'); if (j >= cols.length) return; const v = String(rows[i][j] ?? '').trim(), d = decimals(v); if (!v || d === null) td.classList.add('bad'); else { const c = cols[j], valid = rows.map(r => String(r[j] ?? '').trim()).filter(v => v && decimals(v) !== null), freq = {}; valid.forEach(v => freq[decimals(v)] = (freq[decimals(v)] || 0) + 1); const auto = +Object.keys(freq).sort((a, b) => freq[b] - freq[a] || a - b)[0], exp = c.precision === 'auto' ? auto : +c.precision; if (d !== exp) td.classList.add('warn') } }));
+      }
+      function points() { const xi = +$n('nbX').value, yi = +$n('nbY').value; return rows.map((r, i) => ({ x: Number(r[xi]), y: Number(r[yi]), i })).filter(p => String(rows[p.i][xi] ?? '').trim() !== '' && String(rows[p.i][yi] ?? '').trim() !== '' && Number.isFinite(p.x) && Number.isFinite(p.y)) }
+      function plot() {
+        const canvas = $n('nbplot'), c = canvas.getContext('2d'), w = canvas.width, h = canvas.height, pad = { l: 65, r: 20, t: 18, b: 48 }; c.clearRect(0, 0, w, h); c.fillStyle = getComputedStyle(document.body).getPropertyValue('--bg') || '#fff'; c.fillRect(0, 0, w, h); const pts = points();
+        if (pts.length < 2) { c.fillStyle = '#7a8190'; c.font = '16px system-ui'; c.textAlign = 'center'; c.fillText('Enter at least two valid coordinate pairs', w / 2, h / 2); $n('nbfit').textContent = 'Enter at least two valid coordinate pairs.'; return }
+        let minX = Math.min(...pts.map(p => p.x)), maxX = Math.max(...pts.map(p => p.x)), minY = Math.min(...pts.map(p => p.y)), maxY = Math.max(...pts.map(p => p.y)); if (minX === maxX) { minX -= 1; maxX += 1 } if (minY === maxY) { minY -= 1; maxY += 1 } const dx = (maxX - minX) * .08, dy = (maxY - minY) * .12; minX -= dx; maxX += dx; minY -= dy; maxY += dy;
+        const X = x => pad.l + (x - minX) / (maxX - minX) * (w - pad.l - pad.r), Y = y => h - pad.b - (y - minY) / (maxY - minY) * (h - pad.t - pad.b);
+        c.strokeStyle = '#d8d2c8'; c.lineWidth = 1; c.beginPath(); c.moveTo(pad.l, pad.t); c.lineTo(pad.l, h - pad.b); c.lineTo(w - pad.r, h - pad.b); c.stroke(); c.fillStyle = '#7a8190'; c.font = '12px system-ui'; c.textAlign = 'center'; const xCol = cols[+$n('nbX').value], yCol = cols[+$n('nbY').value]; const axisLabel = col => col.unit.trim() ? `${col.name} / ${col.unit}` : col.name; c.fillText(axisLabel(xCol), w / 2, h - 10); c.save(); c.translate(16, h / 2); c.rotate(-Math.PI / 2); c.fillText(axisLabel(yCol), 0, 0); c.restore();
+        for (let i = 0; i <= 5; i++) { const x = minX + (maxX - minX) * i / 5, y = minY + (maxY - minY) * i / 5; c.fillText(x.toPrecision(3), X(x), h - pad.b + 18); c.textAlign = 'right'; c.fillText(y.toPrecision(3), pad.l - 8, Y(y) + 4); c.textAlign = 'center' }
+        const n = pts.length, sx = pts.reduce((a, p) => a + p.x, 0), sy = pts.reduce((a, p) => a + p.y, 0), sxx = pts.reduce((a, p) => a + p.x * p.x, 0), sxy = pts.reduce((a, p) => a + p.x * p.y, 0), den = n * sxx - sx * sx;
+        if (Math.abs(den) < 1e-12) { $n('nbfit').textContent = 'Cannot calculate a unique gradient: all x-values are identical.'; return } const m = (n * sxy - sx * sy) / den, b = (sy - m * sx) / n;
+        c.strokeStyle = '#c17f9a'; c.lineWidth = 2.5; c.beginPath(); c.moveTo(X(minX), Y(m * minX + b)); c.lineTo(X(maxX), Y(m * maxX + b)); c.stroke(); c.fillStyle = '#6688b4'; pts.forEach(p => { c.beginPath(); c.arc(X(p.x), Y(p.y), 5, 0, Math.PI * 2); c.fill() });
+        $n('nbfit').textContent = `Best-fit line: y = ${m.toPrecision(5)}x ${b < 0 ? '−' : '+'} ${Math.abs(b).toPrecision(5)}  ·  gradient = ${m.toPrecision(5)}  ·  y-intercept = ${b.toPrecision(5)}  ·  n = ${n}`;
+      }
+      function refresh() { check(); plot() }
+      $n('nbAddRow').onclick = () => { rows.push(Array(cols.length).fill('')); render() }; $n('nbAddCol').onclick = () => { cols.push({ name: 'new', unit: '', precision: 'auto' }); rows.forEach(r => r.push('')); selected = cols.length - 1; render() };
+      $n('nbDelRow').onclick = () => { if (rows.length > 1) rows.pop(); render() }; $n('nbDelCol').onclick = () => { if (cols.length > 1) { cols.pop(); rows.forEach(r => r.pop()); selected = Math.min(selected, cols.length - 1); render() } };
+      $n('nbPrecisionCol').onchange = e => { selected = +e.target.value; $n('nbPrecision').value = cols[selected].precision }; $n('nbPrecision').onchange = e => { cols[selected].precision = e.target.value; refresh() }; $n('nbX').onchange = plot; $n('nbY').onchange = plot;
+
+      $n('nbSample').onclick = () => { cols = [{ name: 'x', unit: 'cm', precision: 'auto' }, { name: 'V', unit: 'V', precision: 'auto' }]; rows = [['10.0', '0.42'], ['20.0', '0.81'], ['30.0', '1.19'], ['40.0', '1.62'], ['50.0', '2.01']]; selected = 0; render() };
+      $n('nbClear').onclick = () => { rows = Array.from({ length: 5 }, () => Array(cols.length).fill('')); render() };
+      $n('nbLoadCSV').onclick = () => { const lines = $n('nbcsv').value.trim().split(/\r?\n/).filter(Boolean); if (lines.length < 2) return alert('Paste a header row and at least one data row.'); const parse = l => l.split(',').map(x => x.trim()); const h = parse(lines[0]); cols = h.map(v => { const m = v.match(/^(.*?)\s*\/\s*(.*)$/); return { name: (m ? m[1] : v).trim(), unit: m ? m[2].trim() : '', precision: 'auto' } }); rows = lines.slice(1).map(l => { const r = parse(l); return cols.map((_, i) => r[i] ?? '') }); selected = 0; render() };
+      $n('nbCopyCSV').onclick = () => { const text = [cols.map(c => `${c.name} / ${c.unit}`).join(','), ...rows.map(r => r.join(','))].join('\n'); navigator.clipboard?.writeText(text).then(() => alert('CSV copied.')).catch(() => { $n('nbcsv').value = text }) };
+      $n('nbImportReadings').onclick = () => { try { const readings = cur.read(); cols = [{ name: 'Reading', unit: '', precision: 'auto' }, { name: 'Value', unit: '', precision: 'auto' }]; rows = readings.map(r => [r[0], String(r[1]).replace(/[^0-9.+-]/g, '')]); selected = 0; render() } catch (e) { alert('No current apparatus readings are available in this mode.') } };
+      render();
+    })();
+
+  </script>
+</body>
+
+</html>
